@@ -1,0 +1,160 @@
+<section class="breed-selector">
+  <header class="breed-selector__header">
+    <div>
+      <h1>Razas de gatos</h1>
+      <p class="breed-selector__subtitle">
+        Explora las razas, mira fotos y encuentra tu favorita.
+      </p>
+    </div>
+
+    <div class="breed-selector__controls">
+      <label>
+        Selecciona una raza:
+        <select [(ngModel)]="selectedBreedId" (change)="onBreedChange()">
+          <option [ngValue]="null">-- Selecciona una raza --</option>
+          <option *ngFor="let breed of breeds" [ngValue]="breed.id">
+            {{ breed.name }}
+          </option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <p *ngIf="isLoadingBreeds" class="text-muted">Cargando razas...</p>
+  <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+
+  <div *ngIf="selectedBreed" class="breed-detail">
+    <h2>{{ selectedBreed.name }}</h2>
+    <p class="breed-detail__meta">
+      <span *ngIf="selectedBreed.origin">Origen: {{ selectedBreed.origin }}</span>
+      <span *ngIf="selectedBreed.life_span">Vida: {{ selectedBreed.life_span }} años</span>
+    </p>
+    <p *ngIf="selectedBreed.temperament">
+      <strong>Temperamento:</strong> {{ selectedBreed.temperament }}
+    </p>
+    <p *ngIf="selectedBreed.description">
+      <strong>Descripción:</strong> {{ selectedBreed.description }}
+    </p>
+
+    <div class="carousel" *ngIf="images.length">
+      <div class="carousel__main">
+        <button
+          type="button"
+          class="carousel__control carousel__control--prev"
+          (click)="prevImage()"
+          [disabled]="images.length <= 1"
+        >
+          &#8249;
+        </button>
+
+        <div class="carousel__image-wrapper">
+          <img [src]="currentImage?.url" [alt]="selectedBreed.name" />
+        </div>
+
+        <button
+          type="button"
+          class="carousel__control carousel__control--next"
+          (click)="nextImage()"
+          [disabled]="images.length <= 1"
+        >
+          &#8250;
+        </button>
+      </div>
+
+      <div class="carousel__thumbnails" *ngIf="images.length > 1">
+        <button
+          type="button"
+          class="carousel__thumbnail"
+          *ngFor="let image of images; let i = index"
+          [class.carousel__thumbnail--active]="i === currentImageIndex"
+          (click)="selectImage(i)"
+        >
+          <img [src]="image.url" [alt]="selectedBreed.name" />
+        </button>
+      </div>
+    </div>
+
+    <p *ngIf="isLoadingImages" class="text-muted">Cargando imágenes...</p>
+    <p *ngIf="!images.length && !isLoadingImages">No hay imágenes para esta raza.</p>
+  </div>
+</section>
+
+<section class="breed-table">
+  <div class="breed-table__header">
+    <h2>Listado de razas</h2>
+    <div class="breed-table__search">
+      <input
+        type="text"
+        [(ngModel)]="filterText"
+        placeholder="Buscar por nombre, origen o temperamento"
+      />
+      <button type="button" (click)="applyFilter()">Buscar</button>
+      <button type="button" (click)="filterText=''; applyFilter()">Limpiar</button>
+    </div>
+  </div>
+
+  <table *ngIf="filteredBreeds.length" class="table">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Origen</th>
+        <th>Temperamento</th>
+        <th>Vida (años)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let breed of pagedBreeds">
+        <td>{{ breed.name }}</td>
+        <td>{{ breed.origin }}</td>
+        <td>{{ breed.temperament }}</td>
+        <td>{{ breed.life_span }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div
+    class="breed-table__pagination"
+    *ngIf="filteredBreeds.length"
+  >
+    <div class="breed-table__page-size">
+      <label>
+        Mostrar
+        <select
+          [ngModel]="pageSize"
+          (ngModelChange)="onPageSizeChange($event)"
+        >
+          <option [ngValue]="10">10</option>
+          <option [ngValue]="25">25</option>
+          <option [ngValue]="50">50</option>
+        </select>
+        por página
+      </label>
+    </div>
+
+    <div class="breed-table__pagination-controls">
+      <button
+        type="button"
+        (click)="prevPage()"
+        [disabled]="currentPage === 1"
+      >
+        Anterior
+      </button>
+      <span class="breed-table__pagination-info">
+        Página {{ currentPage }} de {{ totalPages }} ·
+        Mostrando {{ pageStartIndex }} - {{ pageEndIndex }} de
+        {{ filteredBreeds.length }}
+      </span>
+      <button
+        type="button"
+        (click)="nextPage()"
+        [disabled]="currentPage === totalPages"
+      >
+        Siguiente
+      </button>
+    </div>
+  </div>
+
+  <p *ngIf="!filteredBreeds.length && !isLoadingBreeds">
+    No se encontraron razas con el término de búsqueda.
+  </p>
+</section>

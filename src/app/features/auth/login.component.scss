@@ -1,0 +1,52 @@
+.auth-form {
+  max-width: 420px;
+  margin: 2.5rem auto;
+  padding: 1.75rem 1.5rem;
+  border-radius: 0.75rem;
+  background-color: #ffffff;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+}
+
+.auth-form__subtitle {
+  margin-top: 0.25rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0.75rem;
+}
+
+.form-field label {
+  font-size: 0.9rem;
+  margin-bottom: 0.25rem;
+}
+
+.form-field input {
+  padding: 0.4rem 0.5rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.25rem;
+}
+
+button[type='submit'] {
+  padding: 0.45rem 1rem;
+}
+
+.error {
+  color: #b91c1c;
+  margin-bottom: 0.5rem;
+}
+
+.auth-form__footer {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.auth-form__footer a {
+  color: #4f46e5;
+  text-decoration: none;
+  margin-left: 0.25rem;
+}

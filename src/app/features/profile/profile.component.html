@@ -1,0 +1,20 @@
+<section class="profile" *ngIf="user; else noUser">
+  <h1>Perfil de usuario</h1>
+
+  <div class="profile__card">
+    <p class="profile__row">
+      <span class="profile__icon">👤</span>
+      <span><strong>Nombre:</strong> {{ user?.name }}</span>
+    </p>
+    <p class="profile__row">
+      <span class="profile__icon">✉️</span>
+      <span><strong>Email:</strong> {{ user?.email }}</span>
+    </p>
+  </div>
+
+  <button type="button" (click)="logout()">Cerrar sesión</button>
+</section>
+
+<ng-template #noUser>
+  <p>No hay usuario en sesión.</p>
+</ng-template>
